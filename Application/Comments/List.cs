@@ -1,7 +1,7 @@
 ﻿using Application.Comments.Dtos;
 using Application.Core;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Mapster;
+using MapsterMapper;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
@@ -31,7 +31,7 @@ namespace Application.Comments
                 var comments = await context.Comments
                     .Where(x => x.Activity.Id == request.ActivityId)
                     .OrderByDescending(x => x.CreatedAt)
-                    .ProjectTo<CommentDto>(mapper.ConfigurationProvider)
+                    .ProjectToType<CommentDto>(mapper.Config)
                     .ToListAsync();
 
                 return Results<List<CommentDto>>.Success(comments);

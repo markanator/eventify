@@ -1,7 +1,7 @@
 ﻿using Application.Core;
 using Application.Interfaces;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Mapster;
+using MapsterMapper;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
@@ -32,6 +32,7 @@ namespace Application.Followers
 
             public async ValueTask<Results<List<Profiles.Profile>>> Handle(Query request, CancellationToken cancellationToken)
             {
+                using var viewer = MappingConfig.ViewerScope(userAccessor.GetUsername());
                 var profiles = new List<Profiles.Profile>();
 
                 switch (request.Predicate)
@@ -39,15 +40,13 @@ namespace Application.Followers
                     case "followers":
                         profiles = await context.UserFollowings.Where(x => x.Target.UserName == request.Username)
                             .Select(u => u.Observer)
-                            .ProjectTo<Profiles.Profile>(mapper.ConfigurationProvider,
-                                new { currentUsername = userAccessor.GetUsername() })
+                            .ProjectToType<Profiles.Profile>(mapper.Config)
                             .ToListAsync();
                         break;
                     case "following":
                         profiles = await context.UserFollowings.Where(x => x.Observer.UserName == request.Username)
                             .Select(u => u.Target)
-                            .ProjectTo<Profiles.Profile>(mapper.ConfigurationProvider,
-                                new { currentUsername = userAccessor.GetUsername() })
+                            .ProjectToType<Profiles.Profile>(mapper.Config)
                             .ToListAsync();
                         break;
                 }

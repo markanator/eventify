@@ -1,5 +1,5 @@
 ﻿using Application.Core;
-using AutoMapper;
+using MapsterMapper;
 using Domain;
 using FluentValidation;
 using Mediator;

@@ -1,8 +1,8 @@
 ﻿using Application.Activities.Dtos;
 using Application.Core;
 using Application.Interfaces;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Mapster;
+using MapsterMapper;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
@@ -31,10 +31,10 @@ namespace Application.Activities
 
             public async ValueTask<Results<ActivityDto>> Handle(Query request, CancellationToken cancellationToken)
             {
+                using var viewer = MappingConfig.ViewerScope(userAccessor.GetUsername());
                 // fetch single activity, only want Dto info => slim SQL query
                 var activity = await _context.Activities
-                    .ProjectTo<ActivityDto>(mapper.ConfigurationProvider,
-                        new { currentUsername = userAccessor.GetUsername() })
+                    .ProjectToType<ActivityDto>(mapper.Config)
                     .FirstOrDefaultAsync(x => x.Id == request.Id);
                 return Results<ActivityDto>.Success(activity);
             }

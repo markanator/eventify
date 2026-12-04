@@ -1,6 +1,6 @@
 ﻿using Application.Core;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Mapster;
+using MapsterMapper;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
@@ -31,7 +31,7 @@ namespace Application.Profiles
                     .Where(u => u.User.UserName == request.Username)
                     .OrderBy(a => a.Activity.Date)
                     // create simpler queries
-                    .ProjectTo<UserActivityDto>(mapper.ConfigurationProvider)
+                    .ProjectToType<UserActivityDto>(mapper.Config)
                     .AsQueryable();
 
                 query = request.Predicate switch
