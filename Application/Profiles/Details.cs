@@ -1,7 +1,7 @@
 ﻿using Application.Core;
 using Application.Interfaces;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Mapster;
+using MapsterMapper;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
@@ -28,10 +28,9 @@ namespace Application.Profiles
             }
             public async ValueTask<Results<Profile>> Handle(Query request, CancellationToken cancellationToken)
             {
-
+                using var viewer = MappingConfig.ViewerScope(userAccessor.GetUsername());
                 var userProfile = await context.Users
-                                        .ProjectTo<Profile>(mapper.ConfigurationProvider,
-                        new { currentUsername = userAccessor.GetUsername() })
+                                        .ProjectToType<Profile>(mapper.Config)
                                         .SingleOrDefaultAsync(x => x.Username == request.Username);
                 if (userProfile == null) return null;
 

@@ -3,6 +3,7 @@ using Application.Interfaces;
 using Infrastructure.Email;
 using Infrastructure.Photos;
 using Infrastructure.Security;
+using MapsterMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using Persistence;
@@ -43,8 +44,7 @@ namespace API.Extensions
             // to allow for CQRS + mediator pattern
             // the default singleton lifetime cannot depend on the scoped DataContext
             services.AddMediator(options => options.ServiceLifetime = ServiceLifetime.Transient);
-            // allows for use of autoMapper throughout the project
-            services.AddAutoMapper(cfg => { }, typeof(MappingProfiles).Assembly);
+            services.AddSingleton<IMapper>(new Mapper(MappingConfig.Create()));
             // Dep Inj
             // add ability to get user from httpContext from any authenticated reqs
             services.AddScoped<IUserAccessor, UserAccessor>();

@@ -1,8 +1,8 @@
 ﻿using Application.Activities.Dtos;
 using Application.Core;
 using Application.Interfaces;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Mapster;
+using MapsterMapper;
 using Mediator;
 using Persistence;
 
@@ -30,12 +30,12 @@ namespace Application.Activities
 
             public async ValueTask<Results<PagedList<ActivityDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
+                using var viewer = MappingConfig.ViewerScope(userAccessor.GetUsername());
                 // fetch db activities from Dto fields, results in slim SQL query
                 var query = _context.Activities
                     .Where(x => x.Date >= request.Params.StartTime)
                     .OrderBy(d => d.Date)
-                    .ProjectTo<ActivityDto>(mapper.ConfigurationProvider,
-                        new { currentUsername = userAccessor.GetUsername() })
+                    .ProjectToType<ActivityDto>(mapper.Config)
                     .AsQueryable();
                 // currently logged in user
                 if (request.Params.IsGoing && !request.Params.IsHost)

@@ -1,7 +1,7 @@
 ﻿using Application.Comments.Dtos;
 using Application.Core;
 using Application.Interfaces;
-using AutoMapper;
+using MapsterMapper;
 using Domain;
 using FluentValidation;
 using Mediator;
