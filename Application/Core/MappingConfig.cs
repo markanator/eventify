@@ -26,13 +26,9 @@ namespace Application.Core
                 RequireDestinationMemberSource = true,
             };
 
+            // The source is a request body. Relations are written only by their own handlers.
             config.NewConfig<Activity, Activity>()
-                .Ignore(d => d.Attendees, d => d.Comments)
-                .AfterMapping((s, d) =>
-                {
-                    ReplaceItems(d.Attendees, s.Attendees);
-                    ReplaceItems(d.Comments, s.Comments);
-                });
+                .Ignore(d => d.Attendees, d => d.Comments);
             // Mapster 10 casts before a .Count property, which makes EF load the whole collection, so these call Count().
             // It also does not null-guard past a method call, so lookups select the value before FirstOrDefault.
             config.NewConfig<Activity, ActivityDto>()
@@ -72,13 +68,6 @@ namespace Application.Core
             config.Compile();
             config.CompileProjection();
             return config;
-        }
-
-        private static void ReplaceItems<T>(ICollection<T> destination, ICollection<T> source)
-        {
-            destination.Clear();
-            foreach (var item in source ?? [])
-                destination.Add(item);
         }
     }
 }

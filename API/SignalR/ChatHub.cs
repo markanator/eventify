@@ -1,9 +1,11 @@
 ﻿using Application.Comments;
 using Mediator;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
 namespace API.SignalR
 {
+    [Authorize]
     public class ChatHub : Hub
     {
         private readonly IMediator mediator;
