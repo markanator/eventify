@@ -2,7 +2,7 @@
 using Application.Core;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -26,7 +26,7 @@ namespace Application.Comments
                 context = _context;
             }
 
-            public async Task<Results<List<CommentDto>>> Handle(Query request, CancellationToken cancellationToken)
+            public async ValueTask<Results<List<CommentDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
                 var comments = await context.Comments
                     .Where(x => x.Activity.Id == request.ActivityId)

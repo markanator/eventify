@@ -2,7 +2,7 @@
 using Application.Interfaces;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -26,7 +26,7 @@ namespace Application.Profiles
                 this.mapper = mapper;
                 userAccessor = _userAccessor;
             }
-            public async Task<Results<Profile>> Handle(Query request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Profile>> Handle(Query request, CancellationToken cancellationToken)
             {
 
                 var userProfile = await context.Users

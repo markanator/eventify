@@ -1,7 +1,7 @@
 ﻿using Application.Core;
 using Application.Interfaces;
 using Domain;
-using MediatR;
+using Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
@@ -30,7 +30,7 @@ namespace Application.Photos
                 this.userAccessor = userAccessor;
             }
 
-            public async Task<Results<Photo>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Photo>> Handle(Command request, CancellationToken cancellationToken)
             {
                 var user = await context.Users.Include(p => p.Photos)
                     .FirstOrDefaultAsync(x => x.UserName == userAccessor.GetUsername());

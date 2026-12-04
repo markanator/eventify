@@ -4,7 +4,7 @@ using Application.Interfaces;
 using AutoMapper;
 using Domain;
 using FluentValidation;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -38,7 +38,7 @@ namespace Application.Comments
                 userAccessor = _userAccessor;
             }
 
-            public async Task<Results<CommentDto>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<CommentDto>> Handle(Command request, CancellationToken cancellationToken)
             {
                 var activity = await context.Activities.FindAsync(request.ActivityId);
 

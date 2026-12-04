@@ -2,7 +2,7 @@
 using AutoMapper;
 using Domain;
 using FluentValidation;
-using MediatR;
+using Mediator;
 using Persistence;
 
 namespace Application.Activities
@@ -33,7 +33,7 @@ namespace Application.Activities
                 _mapperService = mapper;
             }
 
-            public async Task<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
             {
                 var activity = await _context.Activities.FindAsync(request.ActivityToEdit.Id);
                 if (activity == null) return null;

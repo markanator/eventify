@@ -3,7 +3,7 @@ using Application.Core;
 using Application.Interfaces;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -29,7 +29,7 @@ namespace Application.Activities
                 userAccessor = _userAccessor;
             }
 
-            public async Task<Results<ActivityDto>> Handle(Query request, CancellationToken cancellationToken)
+            public async ValueTask<Results<ActivityDto>> Handle(Query request, CancellationToken cancellationToken)
             {
                 // fetch single activity, only want Dto info => slim SQL query
                 var activity = await _context.Activities

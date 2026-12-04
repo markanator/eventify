@@ -3,7 +3,7 @@ using Application.Core;
 using Application.Interfaces;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using MediatR;
+using Mediator;
 using Persistence;
 
 namespace Application.Activities
@@ -28,7 +28,7 @@ namespace Application.Activities
                 userAccessor = _userAccessor;
             }
 
-            public async Task<Results<PagedList<ActivityDto>>> Handle(Query request, CancellationToken cancellationToken)
+            public async ValueTask<Results<PagedList<ActivityDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
                 // fetch db activities from Dto fields, results in slim SQL query
                 var query = _context.Activities

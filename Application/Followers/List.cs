@@ -2,7 +2,7 @@
 using Application.Interfaces;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -30,7 +30,7 @@ namespace Application.Followers
                 mapper = _mapper;
             }
 
-            public async Task<Results<List<Profiles.Profile>>> Handle(Query request, CancellationToken cancellationToken)
+            public async ValueTask<Results<List<Profiles.Profile>>> Handle(Query request, CancellationToken cancellationToken)
             {
                 var profiles = new List<Profiles.Profile>();
 

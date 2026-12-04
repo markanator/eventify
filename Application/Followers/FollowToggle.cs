@@ -1,7 +1,7 @@
 ﻿using Application.Core;
 using Application.Interfaces;
 using Domain;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Persistence;
@@ -28,7 +28,7 @@ namespace Application.Followers
                 context = _context;
             }
 
-            public async Task<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
             {
                 // get both users
                 // First, who is making the call

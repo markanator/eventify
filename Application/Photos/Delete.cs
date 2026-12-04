@@ -1,6 +1,6 @@
 ﻿using Application.Core;
 using Application.Interfaces;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -24,7 +24,7 @@ namespace Application.Photos
                 this.photoAccessor = photoAccessor;
                 this.userAccessor = userAccessor;
             }
-            public async Task<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
             {
                 var user = await dataContext.Users
                                             .Include(p => p.Photos)

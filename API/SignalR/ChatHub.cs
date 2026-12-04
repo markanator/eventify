@@ -1,5 +1,5 @@
 ﻿using Application.Comments;
-using MediatR;
+using Mediator;
 using Microsoft.AspNetCore.SignalR;
 
 namespace API.SignalR

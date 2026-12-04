@@ -1,7 +1,7 @@
 ﻿using Application.Core;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -25,7 +25,7 @@ namespace Application.Profiles
                 context = _context;
             }
 
-            public async Task<Results<List<UserActivityDto>>> Handle(Query request, CancellationToken cancellationToken)
+            public async ValueTask<Results<List<UserActivityDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
                 var query = context.Attendees
                     .Where(u => u.User.UserName == request.Username)
