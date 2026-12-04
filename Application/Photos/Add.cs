@@ -15,7 +15,7 @@ namespace Application.Photos
             // this prop name is important
             public IFormFile File { get; set; }
         }
-        class Handler : IRequestHandler<Command, Results<Photo>>
+        public class Handler : IRequestHandler<Command, Results<Photo>>
         {
             private readonly DataContext context;
             private readonly IPhotoAccessor photoAccessor;
