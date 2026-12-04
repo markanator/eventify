@@ -2,7 +2,7 @@
 using Application.Interfaces;
 using Domain;
 using FluentValidation;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -34,7 +34,7 @@ namespace Application.Activities
                 _userAccessor = userAccessor;
             }
 
-            public async Task<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
             {
                 // get logged in user user
                 var user = await _context.Users.FirstOrDefaultAsync(x => x.UserName == _userAccessor.GetUsername());

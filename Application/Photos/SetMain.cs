@@ -1,6 +1,6 @@
 ﻿using Application.Core;
 using Application.Interfaces;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -13,7 +13,7 @@ namespace Application.Photos
             // this prop name is important
             public string Id { get; set; }
         }
-        class Handler : IRequestHandler<Command, Results<Unit>>
+        public class Handler : IRequestHandler<Command, Results<Unit>>
         {
             private readonly DataContext context;
             private readonly IUserAccessor userAccessor;
@@ -25,7 +25,7 @@ namespace Application.Photos
                 this.userAccessor = userAccessor;
             }
 
-            public async Task<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
             {
                 var user = await context.Users.Include(p => p.Photos)
                     .FirstOrDefaultAsync(x => x.UserName == userAccessor.GetUsername());

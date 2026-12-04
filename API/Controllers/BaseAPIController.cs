@@ -1,6 +1,6 @@
 ﻿using API.Extensions;
 using Application.Core;
-using MediatR;
+using Mediator;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers

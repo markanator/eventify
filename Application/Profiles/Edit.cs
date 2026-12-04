@@ -1,7 +1,7 @@
 ﻿using Application.Core;
 using Application.Interfaces;
 using FluentValidation;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Persistence;
@@ -37,7 +37,7 @@ namespace Application.Profiles
                 this.logger = logger;
             }
 
-            public async Task<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
             {
                 // get the user
                 var user = await dataContext.Users.FirstOrDefaultAsync(x => x.UserName == userAccessor.GetUsername());

@@ -1,7 +1,7 @@
 ﻿using Application.Core;
 using Application.Interfaces;
 using Domain;
-using MediatR;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Persistence;
@@ -27,7 +27,7 @@ namespace Application.Activities
                 this.userAccessor = userAccessor;
                 this.logger = logger;
             }
-            public async Task<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
+            public async ValueTask<Results<Unit>> Handle(Command request, CancellationToken cancellationToken)
             {
                 var activity = await context.Activities
                                             .Include(z => z.Attendees)

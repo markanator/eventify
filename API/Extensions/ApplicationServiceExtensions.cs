@@ -1,10 +1,8 @@
-﻿using Application.Activities;
-using Application.Core;
+﻿using Application.Core;
 using Application.Interfaces;
 using Infrastructure.Email;
 using Infrastructure.Photos;
 using Infrastructure.Security;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using Persistence;
@@ -43,7 +41,8 @@ namespace API.Extensions
                             });
             });
             // to allow for CQRS + mediator pattern
-            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(List.Handler).Assembly));
+            // the default singleton lifetime cannot depend on the scoped DataContext
+            services.AddMediator(options => options.ServiceLifetime = ServiceLifetime.Transient);
             // allows for use of autoMapper throughout the project
             services.AddAutoMapper(cfg => { }, typeof(MappingProfiles).Assembly);
             // Dep Inj
